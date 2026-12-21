@@ -6,7 +6,7 @@ const { DEBUG } = process.env
 const enabled = DEBUG && /shutdown-cleanup|^\*$/.test(DEBUG)
 const logger = (...message) => {
   if (enabled) {
-    console.debug('\u{1F41E}shutdown-cleanup', ...message)
+    console.debug('🐞shutdown-cleanup', ...message)
   }
 }
 
@@ -93,8 +93,7 @@ const registerSignalHandler = (
   // or remove the existing shutdown listener.
   process.on(signal, listener)
 
-  if (signals.has(signal)) {
-    signals.delete(signal)
+  if (signals.delete(signal)) {
     removedSignals.add(signal)
     process.off(signal, shutdown)
     logger(
